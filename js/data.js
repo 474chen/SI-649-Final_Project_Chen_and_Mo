@@ -38,6 +38,8 @@
 //                                   cells: [{ h, r, c }], dots: [[x, y], ...] }
 //   data.taxonomy.v2_ranked       [19 tags, adjusted score + CI + raw + n]
 //   data.taxonomy.mech_tags       [18 tags x 5 playtime bins]
+//   data.act3tags                 Act 3: 8 bins x {all, crowd[5], groups[3], 16 tags}
+//                                 each series row is { bin, n, median, lo, hi }
 //   data.taxonomy.length_by_kind  [3 groups x 4 bins]
 //   data.taxonomy.play_modes      [5 rows]
 //   data.taxonomy.power           { alone: [...], joint: [...] }
@@ -52,17 +54,17 @@
 
 const BASE = 'data/';
 
-const [curves, density, fog, meta, taxonomy, explorer, act3] = await Promise.all([
+const [curves, density, fog, meta, taxonomy, explorer, act3tags] = await Promise.all([
     d3.json(`${BASE}curves.json`),
     d3.json(`${BASE}density.json`),
     d3.json(`${BASE}fog.json`),
     d3.json(`${BASE}meta.json`),
     d3.json(`${BASE}taxonomy.json`),
     d3.json(`${BASE}explorer.json`),
-    d3.json(`${BASE}act3.json`)
+    d3.json(`${BASE}act3tags.json`)
 ]);
 
-export const data = { curves, density, fog, meta, taxonomy, explorer, act3 };
+export const data = { curves, density, fog, meta, taxonomy, explorer, act3tags };
 
 // --- lazy per-game records (Act 4 cards) ------------------------------------
 

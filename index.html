@@ -96,40 +96,46 @@
         </section>
 
         <!-- ================================================================
-             ACT 3 — three ways to cut the same chart
+             ACT 3 — the reader picks the lines
              ================================================================ -->
         <section id="act3" data-act="3">
             <div class="section-head">
                 <p class="act-label">Act 3 — The cut</p>
-                <h2>The same chart, cut three ways</h2>
+                <h2>Pick the lines yourself</h2>
                 <p class="question">
-                    One line, three cuts. The score climbs to a plateau at 8–32 hours and then
-                    sags back — so the question is whether longer games are better, or whether the
-                    boxes change who is standing in them. Cutting by crowd moves the whole line
-                    up or down by about five points, and the fall at the long end survives the cut:
-                    it is not composition. Cutting by kind splits that fall in two — open-ended
-                    games sag, chaptered ones do not.
+                    The score climbs to a plateau at 8–32 hours and then sags back. Cutting by
+                    crowd moves the whole line up or down by about five points and leaves the sag
+                    in place; cutting by kind splits it in two, with open-ended games sagging and
+                    chaptered ones not. Below you can pick the lines yourself: the two groups start
+                    selected, the sixteen tags behind them are one click away, and a line is drawn
+                    only where it has 25 games to stand on — so the ragged right edge is telling
+                    you something.
                 </p>
             </div>
 
-            <div id="chart3" class="chart">
-                <!-- js/chart3-cuts.js appends the SVG here -->
+            <div id="act3-chips" class="chips" role="group"
+                 aria-label="Lines to draw"></div>
+
+            <div class="split">
+                <div id="chart3" class="chart">
+                    <!-- js/chart3-lines.js appends the SVG here -->
+                </div>
+                <aside id="act3-legend" class="legend-col" aria-live="polite"></aside>
             </div>
 
             <div class="controls" role="group" aria-label="How to cut the chart">
-                <button class="group-btn is-on" data-grouping="none" type="button"
-                        aria-pressed="true">No split</button>
-                <button class="group-btn" data-grouping="kind" type="button"
-                        aria-pressed="false">By kind of game</button>
-                <button class="group-btn" data-grouping="band" type="button"
+                <button class="seg-btn is-on" data-mode="all" type="button"
+                        aria-pressed="true">All games</button>
+                <button class="seg-btn" data-mode="crowd" type="button"
                         aria-pressed="false">By crowd size</button>
-                <p class="graphic-hint" id="chart3-hint">
-                    Eight playtime bins. The grey bars are how many games sit in each one; the
-                    coloured strip is who those games are, and it moves with the cut.
+                <button class="seg-btn" data-mode="tag" type="button"
+                        aria-pressed="false">By tag</button>
+                <p class="graphic-hint" id="act3-hint">
+                    Eight playtime bins; a line stops where its data stops.
                 </p>
             </div>
 
-            <p class="graphic-note" id="chart3-note" aria-live="polite"></p>
+            <p class="graphic-note" id="act3-note" aria-live="polite"></p>
         </section>
 
         <!-- ================================================================
@@ -178,7 +184,7 @@
     <script type="module" src="js/scrolly.js"></script>
     <script type="module" src="js/chart1-funnel.js"></script>
     <script type="module" src="js/chart2-rulers.js"></script>
-    <script type="module" src="js/chart3-cuts.js"></script>
+    <script type="module" src="js/chart3-lines.js"></script>
     <script type="module" src="js/chart4-explorer.js"></script>
 </body>
 
