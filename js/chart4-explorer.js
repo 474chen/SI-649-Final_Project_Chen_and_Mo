@@ -1,6 +1,6 @@
 // Act 4 — every kind of game at every size of crowd.
 //
-// One grid: nineteen kinds down, six crowds across. Each cell is a bullet —
+// One grid: sixteen kinds down, six crowds across. Each cell is a bullet —
 // the thin line is the 10th-90th percentile, the thick bar is the middle half,
 // the dot is the median — drawn on its own small scale (50-100) so cells are
 // comparable across the whole grid and not just within a row.
@@ -37,7 +37,7 @@ const PH = H - M.top - M.bottom;
 const COL_W = PW / COLS.length;
 const CELL_PAD = 22;                       // gap between the cell edge and the marks
 const CELL_W = COL_W - CELL_PAD * 2;
-const ROW_H = PH / 19;
+const ROW_H = PH / data.explorer.tags.length;  // follows the table, never hardcoded
 const X_DOMAIN = [50, 100];                // fixed, so a wide cell reads as wide
 const BAR_H = 7;
 

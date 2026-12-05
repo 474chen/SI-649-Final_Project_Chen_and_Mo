@@ -24,11 +24,11 @@
     "point & click",
     "puzzle",
     "platformer",
-    "roguelike",
+    "rogue like",
     "stealth",
     "rts",
     "horror",
-    "turn-based",
+    "turn based",
     "racing",
     "sandbox",
     "management",
@@ -539,11 +539,11 @@
     },
     "Other kinds": {
       "members": [
-        "roguelike",
+        "rogue like",
         "stealth",
         "rts",
         "horror",
-        "turn-based",
+        "turn based",
         "racing",
         "management",
         "sports"
@@ -863,7 +863,7 @@
       ],
       "n": 581
     },
-    "roguelike": {
+    "rogue like": {
       "family": "Other kinds",
       "series": [
         {
@@ -1111,7 +1111,7 @@
       ],
       "n": 706
     },
-    "turn-based": {
+    "turn based": {
       "family": "Other kinds",
       "series": [
         {
@@ -1649,7 +1649,7 @@
       "readable": 5,
       "hollow": 0
     },
-    "roguelike": {
+    "rogue like": {
       "n": 250,
       "peak": {
         "bin": 4,
@@ -1689,7 +1689,7 @@
       "readable": 6,
       "hollow": 1
     },
-    "turn-based": {
+    "turn based": {
       "n": 359,
       "peak": {
         "bin": 5,

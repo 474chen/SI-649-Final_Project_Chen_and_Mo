@@ -410,7 +410,7 @@ function build() {
     .data(d.bins.map((label, i) => ({ label, i }))).join('rect')
     .attr('x', d2 => x(d2.i) - 30).attr('width', 60)
     .attr('y', -20).attr('height', PH + 100)
-    .attr('fill', 'transparent').attr('tabindex', 0)
+    .attr('fill', 'transparent').attr('tabindex', 0).attr('class', 'bin-hit')
     .attr('data-bin', d2 => d2.i)
     .on('pointerenter', (ev, d2) => { hit = d2.i; draw(); })
     .on('pointerleave', () => { hit = -1; draw(); })

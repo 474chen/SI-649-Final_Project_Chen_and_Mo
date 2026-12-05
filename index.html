@@ -51,7 +51,7 @@
                      aria-label="Crowd band, arrow keys step through the five bands">
                     <!-- js/chart1-funnel.js appends the SVG here -->
                 </div>
-                <p class="graphic-note" id="chart1-note" aria-live="polite"></p>
+                <p class="graphic-note readout" id="chart1-note" aria-live="polite"></p>
             </div>
         </section>
 
@@ -120,7 +120,10 @@
                 <div id="chart3" class="chart">
                     <!-- js/chart3-lines.js appends the SVG here -->
                 </div>
-                <aside id="act3-legend" class="legend-col" aria-live="polite"></aside>
+                <div class="act3-side">
+                    <aside id="act3-legend" class="legend-col" aria-live="polite"></aside>
+                    <p class="graphic-note readout" id="act3-note" aria-live="polite"></p>
+                </div>
             </div>
 
             <div class="controls" role="group" aria-label="How to cut the chart">
@@ -134,8 +137,6 @@
                     Eight playtime bins; a line stops where its data stops.
                 </p>
             </div>
-
-            <p class="graphic-note" id="act3-note" aria-live="polite"></p>
         </section>
 
         <!-- ================================================================
@@ -146,7 +147,7 @@
                 <p class="act-label">Act 4 — Your turn</p>
                 <h2>Every kind of game, at every size of crowd</h2>
                 <p class="question">
-                    A toolbox, not a verdict: nineteen kinds down, six crowds across. Each cell
+                    A toolbox, not a verdict: sixteen kinds down, six crowds across. Each cell
                     holds the middle 80% of that cell's scores — the thin line runs from the 10th
                     to the 90th percentile, the thick bar is the middle half, the dot is the
                     median. Every cell is shaded by its own median, so the darker half of the
@@ -165,7 +166,7 @@
                 <aside class="cell-card" id="game-cards" aria-live="polite"></aside>
             </div>
 
-            <p class="graphic-note" id="chart4-note"></p>
+            <p class="graphic-note readout" id="chart4-note"></p>
         </section>
 
     </main>

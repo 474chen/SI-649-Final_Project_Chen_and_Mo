@@ -187,6 +187,27 @@ section {
     margin-top: 8px;
 }
 
+/* The data readout: the strip under a chart that reports whatever the reader
+   just selected. It carries the same rule and tint in every act, so a quoted
+   number never has to be hunted for in body text. */
+.readout {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: #333;
+    font-variant-numeric: tabular-nums;
+    min-height: 2em;
+    margin-top: 12px;
+    padding: 8px 12px;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 2px 2px 0;
+    background: rgba(192, 57, 43, 0.05);
+}
+
+.readout b {
+    color: var(--ink);
+    font-weight: 620;
+}
+
 /* The chart is the keyboard control, so it needs a focus ring of its own. */
 #chart1:focus {
     outline: none;
@@ -195,23 +216,6 @@ section {
 #chart1:focus-visible {
     outline: 2px dashed rgba(44, 127, 184, 0.6);
     outline-offset: 4px;
-}
-
-/* The band card: the readout under a chart, tied to the red bars by the rule. */
-#chart1-note {
-    font-size: 0.86rem;
-    line-height: 1.5;
-    color: #333;
-    font-variant-numeric: tabular-nums;
-    border-left: 3px solid var(--accent);
-    padding: 7px 0 7px 12px;
-    margin-top: 12px;
-    background: linear-gradient(to right, rgba(192, 57, 43, 0.05), rgba(192, 57, 43, 0) 62%);
-}
-
-#chart1-note b {
-    color: var(--ink);
-    font-weight: 620;
 }
 
 #act1:not(.scrolly) .graphic {
@@ -585,18 +589,6 @@ footer a {
     }
 }
 
-/* Act 3 — the readout under the line chart */
-#chart3-note {
-    min-height: 1.6em;
-    color: var(--muted);
-    font-size: 0.92rem;
-}
-
-#chart3-note b {
-    color: var(--ink);
-    font-weight: 600;
-}
-
 /* --- Act 3: reader-chosen lines -------------------------------------- */
 .chips { margin: 0 0 14px; }
 .chips[hidden] { display: none; }
@@ -667,10 +659,32 @@ footer a {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 300px;
     gap: 20px;
-    align-items: start;
+    align-items: stretch;
 }
 #act3 .chart { min-width: 0; }
-#chart3 svg { display: block; width: 100%; height: auto; }
+
+/* The readout lives in the right-hand column, pushed to the bottom, so it sits
+   outside the plot at the lower right instead of on top of it. */
+.act3-side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+#act3-note {
+    margin-top: auto;
+    font-size: 0.8rem;
+    line-height: 1.45;
+}
+
+/* Clicking a bin focuses its hit box; the browser then paints a focus ring
+   around the whole column. Keyboard users still get a ring of our own. */
+#chart3 svg .bin-hit:focus { outline: none; }
+#chart3 svg .bin-hit:focus-visible {
+    outline: 2px solid rgba(44, 127, 184, 0.55);
+    outline-offset: -2px;
+}
+#chart3 svg { display: block; width: 100%; height: auto; user-select: none; }
 
 .legend-col {
     padding: 10px 12px;

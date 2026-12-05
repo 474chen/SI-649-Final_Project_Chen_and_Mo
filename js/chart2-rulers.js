@@ -1,7 +1,7 @@
 // ============================================================================
 // CHART2-RULERS.JS — Act 2: every kind of game is judged by its own ruler
 // ============================================================================
-// The claim: nineteen kinds of games are 15 points apart, but you only see the
+// The claim: sixteen kinds of games are 15 points apart, but you only see the
 // gap once you subtract the crowd that rates them. And that gap is not price,
 // not age, not platform.
 //
@@ -20,7 +20,7 @@
 // Row order never changes. It is sorted once by the net-of-crowd median, so a
 // control can move marks but never rows.
 //
-// Data: data/explorer.json (code/explorer.py) carries, for each of 19 tags and
+// Data: data/explorer.json (code/explorer.py) carries, for each of 16 tags and
 // 6 states, n plus quantiles in both readings:
 //   raw  p10 p25 p50 p75 p90 of the score
 //   adj  the same quantiles of score minus that game's own band median
@@ -66,7 +66,7 @@ const svg = d3.select('#chart2')
     .append('svg')
     .attr('viewBox', `0 0 ${W} ${H}`)
     .attr('role', 'img')
-    .attr('aria-label', 'Nineteen kinds of games, one row each, showing how far each kind '
+    .attr('aria-label', 'Sixteen kinds of games, one row each, showing how far each kind '
         + 'sits from the median score of its own audience band');
 
 const gHeader = svg.append('g').attr('class', 'header');
