@@ -18,7 +18,7 @@ const root = resolve(here, '..');
 const source = resolve(root, '..', 'data');
 const target = join(root, 'data');
 
-const FILES = ['curves.json', 'density.json', 'fog.json', 'meta.json',
+const FILES = ['curves.json', 'fog.json', 'meta.json',
                'taxonomy.json', 'explorer.json', 'act3tags.json', 'games.json'];
 
 const checkOnly = process.argv.includes('--check');

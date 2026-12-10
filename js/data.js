@@ -4,7 +4,7 @@
 // Nothing on this page is aggregated in the browser. Every number comes from
 // the Python pipeline in ../code/:
 //
-//   prepare.py     -> data/curves.json, density.json, games.json, meta.json
+//   prepare.py     -> data/curves.json, fog.json, games.json, meta.json
 //   stats.py       -> (report only, plots/09)
 //   taxonomy.py    -> data/taxonomy.json
 //
@@ -34,10 +34,8 @@
 //   data.curves.bin_edges / bin_centres / bin_labels
 //   data.fog                      { x0, x1, dots: [[reviews, rating], ...] }
 //                                   every game in the review-count plane (Act 1)
-//   data.density[50]              { x0, x1, grid: [cols, rows], max,
-//                                   cells: [{ h, r, c }], dots: [[x, y], ...] }
-//   data.taxonomy.v2_ranked       [19 tags, adjusted score + CI + raw + n]
-//   data.taxonomy.mech_tags       [18 tags x 5 playtime bins]
+//   data.taxonomy.v2_ranked       [16 tags, adjusted score + CI + raw + n]
+//   data.taxonomy.mech_tags       [16 tags x 5 playtime bins]
 //   data.act3tags                 Act 3: 8 bins x {all, crowd[5], groups[3], 16 tags}
 //                                 each series row is { bin, n, median, lo, hi }
 //   data.taxonomy.length_by_kind  [3 groups x 4 bins]
@@ -54,9 +52,8 @@
 
 const BASE = 'data/';
 
-const [curves, density, fog, meta, taxonomy, explorer, act3tags] = await Promise.all([
+const [curves, fog, meta, taxonomy, explorer, act3tags] = await Promise.all([
     d3.json(`${BASE}curves.json`),
-    d3.json(`${BASE}density.json`),
     d3.json(`${BASE}fog.json`),
     d3.json(`${BASE}meta.json`),
     d3.json(`${BASE}taxonomy.json`),
@@ -64,7 +61,7 @@ const [curves, density, fog, meta, taxonomy, explorer, act3tags] = await Promise
     d3.json(`${BASE}act3tags.json`)
 ]);
 
-export const data = { curves, density, fog, meta, taxonomy, explorer, act3tags };
+export const data = { curves, fog, meta, taxonomy, explorer, act3tags };
 
 // --- lazy per-game records (Act 4 cards) ------------------------------------
 

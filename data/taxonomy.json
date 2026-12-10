@@ -1,30 +1,25 @@
 {
-  "power": {
-    "band": 0.12563749793824197,
-    "alone": {
-      "store genres (11)": 0.033964495481078494,
-      "categories / play mode (4)": 0.022695524020865276,
-      "top-3 tags (18)": 0.10012572289583144,
-      "game tags only (23)": 0.082442039430774
-    },
-    "joint": {
-      "store genres (11)": 0.18202501110821345,
-      "categories / play mode (4)": 0.17355190101298557,
-      "top-3 tags (18)": 0.19890968243038676,
-      "game tags only (23)": 0.21520148765227365
-    }
-  },
   "dropped_tags": {
-    "team / business model": [
-      "indie",
-      "early_access",
-      "free_to_play",
-      "kickstarter",
-      "crowdfunded",
-      "mod",
-      "moddable",
-      "rpgmaker",
-      "gamemaker"
+    "age rating / content": [
+      "nudity",
+      "sexual_content",
+      "nsfw",
+      "violent",
+      "gore",
+      "mature",
+      "blood"
+    ],
+    "art style": [
+      "2d",
+      "3d",
+      "pixel_graphics",
+      "anime",
+      "hand_drawn",
+      "stylized",
+      "cartoon",
+      "cartoony",
+      "retro",
+      "minimalist"
     ],
     "how people play it": [
       "singleplayer",
@@ -56,499 +51,504 @@
       "emotional",
       "replay_value"
     ],
-    "age rating / content": [
-      "nudity",
-      "sexual_content",
-      "nsfw",
-      "violent",
-      "gore",
-      "mature",
-      "blood"
-    ],
-    "art style": [
-      "2d",
-      "3d",
-      "pixel_graphics",
-      "anime",
-      "hand_drawn",
-      "stylized",
-      "cartoon",
-      "cartoony",
-      "retro",
-      "minimalist"
+    "team / business model": [
+      "indie",
+      "early_access",
+      "free_to_play",
+      "kickstarter",
+      "crowdfunded",
+      "mod",
+      "moddable",
+      "rpgmaker",
+      "gamemaker"
     ]
   },
+  "length_by_kind": [
+    {
+      "bin": "≤4h",
+      "group": "long-form kinds (open world, survival, FPS, sandbox)",
+      "hi": -4.15,
+      "lo": -6.26,
+      "median": -5.13,
+      "n": 760
+    },
+    {
+      "bin": "4-16h",
+      "group": "long-form kinds (open world, survival, FPS, sandbox)",
+      "hi": -1.43,
+      "lo": -4.29,
+      "median": -2.6,
+      "n": 606
+    },
+    {
+      "bin": "16-64h",
+      "group": "long-form kinds (open world, survival, FPS, sandbox)",
+      "hi": -1.21,
+      "lo": -6.58,
+      "median": -4.15,
+      "n": 242
+    },
+    {
+      "bin": "64h+",
+      "group": "long-form kinds (open world, survival, FPS, sandbox)",
+      "hi": -1.69,
+      "lo": -12.53,
+      "median": -6.8,
+      "n": 49
+    },
+    {
+      "bin": "≤4h",
+      "group": "short-form kinds (puzzle, visual novel, point & click, platformer)",
+      "hi": 5.89,
+      "lo": 3.96,
+      "median": 4.81,
+      "n": 939
+    },
+    {
+      "bin": "4-16h",
+      "group": "short-form kinds (puzzle, visual novel, point & click, platformer)",
+      "hi": 6.49,
+      "lo": 4.48,
+      "median": 5.6,
+      "n": 693
+    },
+    {
+      "bin": "16-64h",
+      "group": "short-form kinds (puzzle, visual novel, point & click, platformer)",
+      "hi": 9.42,
+      "lo": 5.89,
+      "median": 7.55,
+      "n": 76
+    },
+    {
+      "bin": "64h+",
+      "group": "short-form kinds (puzzle, visual novel, point & click, platformer)",
+      "hi": 10.43,
+      "lo": 5.2,
+      "median": 9.57,
+      "n": 16
+    },
+    {
+      "bin": "≤4h",
+      "group": "all games",
+      "hi": 0.78,
+      "lo": -0.71,
+      "median": 0.0,
+      "n": 2951
+    },
+    {
+      "bin": "4-16h",
+      "group": "all games",
+      "hi": 1.3,
+      "lo": -0.55,
+      "median": 0.62,
+      "n": 2097
+    },
+    {
+      "bin": "16-64h",
+      "group": "all games",
+      "hi": 0.45,
+      "lo": -2.98,
+      "median": -0.71,
+      "n": 446
+    },
+    {
+      "bin": "64h+",
+      "group": "all games",
+      "hi": -0.87,
+      "lo": -7.55,
+      "median": -4.59,
+      "n": 111
+    }
+  ],
   "mech_tags": [
     {
-      "tag": "open_world",
-      "level": -7.77,
       "hours": 5.33,
+      "level": -7.77,
       "n": 943,
+      "tag": "open_world",
       "x": 2.42
     },
     {
-      "tag": "fps",
-      "level": -5.54,
       "hours": 3.66,
+      "level": -5.54,
       "n": 634,
+      "tag": "fps",
       "x": 1.87
     },
     {
-      "tag": "survival",
-      "level": -8.23,
       "hours": 4.38,
+      "level": -8.23,
       "n": 565,
+      "tag": "survival",
       "x": 2.13
     },
     {
-      "tag": "sandbox",
-      "level": -4.57,
       "hours": 6.79,
+      "level": -4.57,
       "n": 556,
+      "tag": "sandbox",
       "x": 2.76
     },
     {
-      "tag": "stealth",
-      "level": -0.9,
       "hours": 4.6,
+      "level": -0.9,
       "n": 225,
+      "tag": "stealth",
       "x": 2.2
     },
     {
-      "tag": "racing",
-      "level": -1.24,
       "hours": 3.68,
+      "level": -1.24,
       "n": 229,
+      "tag": "racing",
       "x": 1.88
     },
     {
-      "tag": "rogue_like",
-      "level": 2.02,
       "hours": 4.56,
+      "level": 2.02,
       "n": 250,
+      "tag": "rogue_like",
       "x": 2.19
     },
     {
-      "tag": "management",
-      "level": -2.66,
       "hours": 5.82,
+      "level": -2.66,
       "n": 198,
+      "tag": "management",
       "x": 2.54
     },
     {
-      "tag": "horror",
-      "level": 0.93,
       "hours": 3.65,
+      "level": 0.93,
       "n": 706,
+      "tag": "horror",
       "x": 1.87
     },
     {
-      "tag": "rts",
-      "level": -2.27,
       "hours": 5.04,
+      "level": -2.27,
       "n": 232,
+      "tag": "rts",
       "x": 2.33
     },
     {
-      "tag": "sports",
-      "level": -3.83,
       "hours": 3.52,
+      "level": -3.83,
       "n": 219,
+      "tag": "sports",
       "x": 1.81
     },
     {
-      "tag": "turn_based",
-      "level": 0.05,
       "hours": 5.52,
+      "level": 0.05,
       "n": 359,
+      "tag": "turn_based",
       "x": 2.46
     },
     {
-      "tag": "platformer",
-      "level": 3.78,
       "hours": 3.63,
+      "level": 3.78,
       "n": 581,
+      "tag": "platformer",
       "x": 1.86
     },
     {
-      "tag": "puzzle",
-      "level": 5.86,
       "hours": 3.55,
+      "level": 5.86,
       "n": 881,
+      "tag": "puzzle",
       "x": 1.83
     },
     {
-      "tag": "point_&_click",
-      "level": 5.36,
       "hours": 3.48,
+      "level": 5.36,
       "n": 317,
+      "tag": "point_&_click",
       "x": 1.8
     },
     {
-      "tag": "visual_novel",
-      "level": 7.61,
       "hours": 4.47,
+      "level": 7.61,
       "n": 320,
+      "tag": "visual_novel",
       "x": 2.16
-    }
-  ],
-  "v2_ranked": [
-    {
-      "tag": "open world",
-      "n": 943,
-      "adj": -7.28,
-      "adj_lo": -8.4,
-      "adj_hi": -5.91,
-      "raw": 77.02,
-      "raw_lo": 76.01,
-      "raw_hi": 78.09
-    },
-    {
-      "tag": "survival",
-      "n": 565,
-      "adj": -7.24,
-      "adj_lo": -8.7,
-      "adj_hi": -5.24,
-      "raw": 76.27,
-      "raw_lo": 74.39,
-      "raw_hi": 78.38
-    },
-    {
-      "tag": "fps",
-      "n": 634,
-      "adj": -6.26,
-      "adj_lo": -7.78,
-      "adj_hi": -4.83,
-      "raw": 76.55,
-      "raw_lo": 74.95,
-      "raw_hi": 78.58
-    },
-    {
-      "tag": "sandbox",
-      "n": 556,
-      "adj": -4.19,
-      "adj_lo": -5.33,
-      "adj_hi": -2.18,
-      "raw": 78.91,
-      "raw_lo": 77.05,
-      "raw_hi": 80.37
-    },
-    {
-      "tag": "sports",
-      "n": 219,
-      "adj": -3.93,
-      "adj_lo": -7.17,
-      "adj_hi": -1.24,
-      "raw": 76.34,
-      "raw_lo": 74.14,
-      "raw_hi": 78.49
-    },
-    {
-      "tag": "management",
-      "n": 198,
-      "adj": -3.84,
-      "adj_lo": -5.96,
-      "adj_hi": -0.77,
-      "raw": 77.5,
-      "raw_lo": 75.7,
-      "raw_hi": 79.65
-    },
-    {
-      "tag": "stealth",
-      "n": 225,
-      "adj": -1.84,
-      "adj_lo": -3.49,
-      "adj_hi": 0.04,
-      "raw": 81.74,
-      "raw_lo": 79.79,
-      "raw_hi": 83.73
-    },
-    {
-      "tag": "rts",
-      "n": 232,
-      "adj": -1.73,
-      "adj_lo": -4.25,
-      "adj_hi": 0.47,
-      "raw": 80.21,
-      "raw_lo": 76.88,
-      "raw_hi": 83.04
-    },
-    {
-      "tag": "racing",
-      "n": 229,
-      "adj": -1.47,
-      "adj_lo": -3.64,
-      "adj_hi": -0.36,
-      "raw": 79.81,
-      "raw_lo": 77.47,
-      "raw_hi": 81.66
-    },
-    {
-      "tag": "horror",
-      "n": 706,
-      "adj": -0.37,
-      "adj_lo": -1.88,
-      "adj_hi": 0.89,
-      "raw": 80.17,
-      "raw_lo": 78.75,
-      "raw_hi": 81.79
-    },
-    {
-      "tag": "turn based",
-      "n": 359,
-      "adj": 0.74,
-      "adj_lo": -1.11,
-      "adj_hi": 1.55,
-      "raw": 80.15,
-      "raw_lo": 78.76,
-      "raw_hi": 81.82
-    },
-    {
-      "tag": "rogue like",
-      "n": 250,
-      "adj": 2.96,
-      "adj_lo": 1.17,
-      "adj_hi": 4.19,
-      "raw": 82.14,
-      "raw_lo": 80.22,
-      "raw_hi": 84.77
-    },
-    {
-      "tag": "platformer",
-      "n": 581,
-      "adj": 3.7,
-      "adj_lo": 2.68,
-      "adj_hi": 4.86,
-      "raw": 83.73,
-      "raw_lo": 82.23,
-      "raw_hi": 84.96
-    },
-    {
-      "tag": "puzzle",
-      "n": 881,
-      "adj": 5.46,
-      "adj_lo": 4.35,
-      "adj_hi": 6.71,
-      "raw": 85.16,
-      "raw_lo": 84.14,
-      "raw_hi": 86.49
-    },
-    {
-      "tag": "point & click",
-      "n": 317,
-      "adj": 5.81,
-      "adj_lo": 4.48,
-      "adj_hi": 7.06,
-      "raw": 86.54,
-      "raw_lo": 84.68,
-      "raw_hi": 87.8
-    },
-    {
-      "tag": "visual novel",
-      "n": 320,
-      "adj": 7.88,
-      "adj_lo": 6.68,
-      "adj_hi": 9.64,
-      "raw": 88.13,
-      "raw_lo": 86.81,
-      "raw_hi": 89.31
-    }
-  ],
-  "v2_length": [
-    {
-      "tag": "open world",
-      "short": -8.39,
-      "short_lo": -10.5,
-      "short_hi": -6.24,
-      "n_short": 247,
-      "long": -5.55,
-      "long_lo": -8.4,
-      "long_hi": -1.71,
-      "n_long": 103,
-      "gap": 2.84
-    },
-    {
-      "tag": "survival",
-      "short": -6.65,
-      "short_lo": -9.88,
-      "short_hi": -4.43,
-      "n_short": 174,
-      "long": -10.96,
-      "long_lo": -13.83,
-      "long_hi": -2.12,
-      "n_long": 45,
-      "gap": -4.31
-    },
-    {
-      "tag": "fps",
-      "short": -6.41,
-      "short_lo": -9.88,
-      "short_hi": -4.84,
-      "n_short": 219,
-      "long": -7.65,
-      "long_lo": -13.26,
-      "long_hi": -4.34,
-      "n_long": 27,
-      "gap": -1.25
-    },
-    {
-      "tag": "sandbox",
-      "short": -4.83,
-      "short_lo": -9.9,
-      "short_hi": -1.58,
-      "n_short": 117,
-      "long": -6.86,
-      "long_lo": -13.26,
-      "long_hi": -1.37,
-      "n_long": 70,
-      "gap": -2.03
-    },
-    {
-      "tag": "turn based",
-      "short": 1.01,
-      "short_lo": -4.96,
-      "short_hi": 2.87,
-      "n_short": 78,
-      "long": -4.97,
-      "long_lo": -7.4,
-      "long_hi": 1.17,
-      "n_long": 39,
-      "gap": -5.98
-    }
-  ],
-  "length_by_kind": [
-    {
-      "group": "long-form kinds (open world, survival, FPS, sandbox)",
-      "bin": "≤4h",
-      "n": 760,
-      "median": -5.13,
-      "lo": -6.26,
-      "hi": -4.15
-    },
-    {
-      "group": "long-form kinds (open world, survival, FPS, sandbox)",
-      "bin": "4-16h",
-      "n": 606,
-      "median": -2.6,
-      "lo": -4.29,
-      "hi": -1.43
-    },
-    {
-      "group": "long-form kinds (open world, survival, FPS, sandbox)",
-      "bin": "16-64h",
-      "n": 242,
-      "median": -4.15,
-      "lo": -6.58,
-      "hi": -1.21
-    },
-    {
-      "group": "long-form kinds (open world, survival, FPS, sandbox)",
-      "bin": "64h+",
-      "n": 49,
-      "median": -6.8,
-      "lo": -12.53,
-      "hi": -1.69
-    },
-    {
-      "group": "short-form kinds (puzzle, visual novel, point & click, platformer)",
-      "bin": "≤4h",
-      "n": 939,
-      "median": 4.81,
-      "lo": 3.96,
-      "hi": 5.89
-    },
-    {
-      "group": "short-form kinds (puzzle, visual novel, point & click, platformer)",
-      "bin": "4-16h",
-      "n": 693,
-      "median": 5.6,
-      "lo": 4.48,
-      "hi": 6.49
-    },
-    {
-      "group": "short-form kinds (puzzle, visual novel, point & click, platformer)",
-      "bin": "16-64h",
-      "n": 76,
-      "median": 7.55,
-      "lo": 5.89,
-      "hi": 9.42
-    },
-    {
-      "group": "short-form kinds (puzzle, visual novel, point & click, platformer)",
-      "bin": "64h+",
-      "n": 16,
-      "median": 9.57,
-      "lo": 5.2,
-      "hi": 10.43
-    },
-    {
-      "group": "all games",
-      "bin": "≤4h",
-      "n": 2951,
-      "median": 0.0,
-      "lo": -0.71,
-      "hi": 0.78
-    },
-    {
-      "group": "all games",
-      "bin": "4-16h",
-      "n": 2097,
-      "median": 0.62,
-      "lo": -0.55,
-      "hi": 1.3
-    },
-    {
-      "group": "all games",
-      "bin": "16-64h",
-      "n": 446,
-      "median": -0.71,
-      "lo": -2.98,
-      "hi": 0.45
-    },
-    {
-      "group": "all games",
-      "bin": "64h+",
-      "n": 111,
-      "median": -4.59,
-      "lo": -7.55,
-      "hi": -0.87
     }
   ],
   "play_modes": [
     {
+      "adj": -16.24,
+      "hours": 2.42,
       "index": "MMO",
       "n": 221,
-      "rating": 66.45,
-      "adj": -16.24,
-      "hours": 2.42
+      "rating": 66.45
     },
     {
+      "adj": -8.38,
+      "hours": 1.78,
       "index": "Single-player only",
       "n": 251,
-      "rating": 72.37,
-      "adj": -8.38,
-      "hours": 1.78
+      "rating": 72.37
     },
     {
+      "adj": -1.95,
+      "hours": 4.27,
       "index": "Multiplayer only",
       "n": 1384,
-      "rating": 79.05,
-      "adj": -1.95,
-      "hours": 4.27
+      "rating": 79.05
     },
     {
+      "adj": 2.12,
+      "hours": 3.78,
       "index": "Single + multiplayer",
       "n": 3715,
-      "rating": 80.3,
-      "adj": 2.12,
-      "hours": 3.78
+      "rating": 80.3
     },
     {
+      "adj": 6.55,
+      "hours": 3.25,
       "index": "unlisted",
       "n": 34,
-      "rating": 82.79,
-      "adj": 6.55,
-      "hours": 3.25
+      "rating": 82.79
+    }
+  ],
+  "power": {
+    "alone": {
+      "categories / play mode (4)": 0.022695524020865276,
+      "game tags only (23)": 0.082442039430774,
+      "store genres (11)": 0.033964495481078494,
+      "top-3 tags (18)": 0.10012572289583144
+    },
+    "band": 0.12563749793824197,
+    "joint": {
+      "categories / play mode (4)": 0.17355190101298557,
+      "game tags only (23)": 0.21520148765227365,
+      "store genres (11)": 0.18202501110821345,
+      "top-3 tags (18)": 0.19890968243038676
+    }
+  },
+  "v2_length": [
+    {
+      "gap": 2.84,
+      "long": -5.55,
+      "long_hi": -1.71,
+      "long_lo": -8.4,
+      "n_long": 103,
+      "n_short": 247,
+      "short": -8.39,
+      "short_hi": -6.24,
+      "short_lo": -10.5,
+      "tag": "open world"
+    },
+    {
+      "gap": -4.31,
+      "long": -10.96,
+      "long_hi": -2.12,
+      "long_lo": -13.83,
+      "n_long": 45,
+      "n_short": 174,
+      "short": -6.65,
+      "short_hi": -4.43,
+      "short_lo": -9.88,
+      "tag": "survival"
+    },
+    {
+      "gap": -1.25,
+      "long": -7.65,
+      "long_hi": -4.34,
+      "long_lo": -13.26,
+      "n_long": 27,
+      "n_short": 219,
+      "short": -6.41,
+      "short_hi": -4.84,
+      "short_lo": -9.88,
+      "tag": "fps"
+    },
+    {
+      "gap": -2.03,
+      "long": -6.86,
+      "long_hi": -1.37,
+      "long_lo": -13.26,
+      "n_long": 70,
+      "n_short": 117,
+      "short": -4.83,
+      "short_hi": -1.58,
+      "short_lo": -9.9,
+      "tag": "sandbox"
+    },
+    {
+      "gap": -5.98,
+      "long": -4.97,
+      "long_hi": 1.17,
+      "long_lo": -7.4,
+      "n_long": 39,
+      "n_short": 78,
+      "short": 1.01,
+      "short_hi": 2.87,
+      "short_lo": -4.96,
+      "tag": "turn based"
+    }
+  ],
+  "v2_ranked": [
+    {
+      "adj": -7.28,
+      "adj_hi": -5.91,
+      "adj_lo": -8.4,
+      "n": 943,
+      "raw": 77.02,
+      "raw_hi": 78.09,
+      "raw_lo": 76.01,
+      "tag": "open world"
+    },
+    {
+      "adj": -7.24,
+      "adj_hi": -5.24,
+      "adj_lo": -8.7,
+      "n": 565,
+      "raw": 76.27,
+      "raw_hi": 78.38,
+      "raw_lo": 74.39,
+      "tag": "survival"
+    },
+    {
+      "adj": -6.26,
+      "adj_hi": -4.83,
+      "adj_lo": -7.78,
+      "n": 634,
+      "raw": 76.55,
+      "raw_hi": 78.58,
+      "raw_lo": 74.95,
+      "tag": "fps"
+    },
+    {
+      "adj": -4.19,
+      "adj_hi": -2.18,
+      "adj_lo": -5.33,
+      "n": 556,
+      "raw": 78.91,
+      "raw_hi": 80.37,
+      "raw_lo": 77.05,
+      "tag": "sandbox"
+    },
+    {
+      "adj": -3.93,
+      "adj_hi": -1.24,
+      "adj_lo": -7.17,
+      "n": 219,
+      "raw": 76.34,
+      "raw_hi": 78.49,
+      "raw_lo": 74.14,
+      "tag": "sports"
+    },
+    {
+      "adj": -3.84,
+      "adj_hi": -0.77,
+      "adj_lo": -5.96,
+      "n": 198,
+      "raw": 77.5,
+      "raw_hi": 79.65,
+      "raw_lo": 75.7,
+      "tag": "management"
+    },
+    {
+      "adj": -1.84,
+      "adj_hi": 0.04,
+      "adj_lo": -3.49,
+      "n": 225,
+      "raw": 81.74,
+      "raw_hi": 83.73,
+      "raw_lo": 79.79,
+      "tag": "stealth"
+    },
+    {
+      "adj": -1.73,
+      "adj_hi": 0.47,
+      "adj_lo": -4.25,
+      "n": 232,
+      "raw": 80.21,
+      "raw_hi": 83.04,
+      "raw_lo": 76.88,
+      "tag": "rts"
+    },
+    {
+      "adj": -1.47,
+      "adj_hi": -0.36,
+      "adj_lo": -3.64,
+      "n": 229,
+      "raw": 79.81,
+      "raw_hi": 81.66,
+      "raw_lo": 77.47,
+      "tag": "racing"
+    },
+    {
+      "adj": -0.37,
+      "adj_hi": 0.89,
+      "adj_lo": -1.88,
+      "n": 706,
+      "raw": 80.17,
+      "raw_hi": 81.79,
+      "raw_lo": 78.75,
+      "tag": "horror"
+    },
+    {
+      "adj": 0.74,
+      "adj_hi": 1.55,
+      "adj_lo": -1.11,
+      "n": 359,
+      "raw": 80.15,
+      "raw_hi": 81.82,
+      "raw_lo": 78.76,
+      "tag": "turn based"
+    },
+    {
+      "adj": 2.96,
+      "adj_hi": 4.19,
+      "adj_lo": 1.17,
+      "n": 250,
+      "raw": 82.14,
+      "raw_hi": 84.77,
+      "raw_lo": 80.22,
+      "tag": "rogue like"
+    },
+    {
+      "adj": 3.7,
+      "adj_hi": 4.86,
+      "adj_lo": 2.68,
+      "n": 581,
+      "raw": 83.73,
+      "raw_hi": 84.96,
+      "raw_lo": 82.23,
+      "tag": "platformer"
+    },
+    {
+      "adj": 5.46,
+      "adj_hi": 6.71,
+      "adj_lo": 4.35,
+      "n": 881,
+      "raw": 85.16,
+      "raw_hi": 86.49,
+      "raw_lo": 84.14,
+      "tag": "puzzle"
+    },
+    {
+      "adj": 5.81,
+      "adj_hi": 7.06,
+      "adj_lo": 4.48,
+      "n": 317,
+      "raw": 86.54,
+      "raw_hi": 87.8,
+      "raw_lo": 84.68,
+      "tag": "point & click"
+    },
+    {
+      "adj": 7.88,
+      "adj_hi": 9.64,
+      "adj_lo": 6.68,
+      "n": 320,
+      "raw": 88.13,
+      "raw_hi": 89.31,
+      "raw_lo": 86.81,
+      "tag": "visual novel"
     }
   ]
 }
