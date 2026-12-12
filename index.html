@@ -53,6 +53,13 @@
                 </div>
                 <p class="graphic-note readout" id="chart1-note" aria-live="polite"></p>
             </div>
+
+            <p class="finding">
+                Nothing at the top changes. From the smallest band to the largest the 90th
+                percentile moves 6.5 points, while the 10th climbs 26.7 — and the share of
+                games scoring below 60 falls from 37.2% to 5.4%. A big crowd does not make a
+                game better; it stops handing out bad ones.
+            </p>
         </section>
 
         <!-- ================================================================
@@ -93,6 +100,15 @@
                 </select>
                 <span class="hint" id="chart2-hint" aria-live="polite"></span>
             </div>
+
+            <p class="finding">
+                Compare games with a similar audience and sixteen kinds still sit 15 points
+                apart, from −7.3 for open world to +7.9 for visual novel. Horror looks above
+                average until its crowd is removed, and then it is −0.4. The distance is
+                about how often a kind fails rather than how high it can reach: 29.2% of
+                open world games land 15 points below their own crowd, against 4.7% of
+                visual novels.
+            </p>
         </section>
 
         <!-- ================================================================
@@ -101,15 +117,11 @@
         <section id="act3" data-act="3">
             <div class="section-head">
                 <p class="act-label">Act 3 — The cut</p>
-                <h2>Pick the lines yourself</h2>
+                <h2>Crowd size shapes the playtime curve</h2>
                 <p class="question">
-                    The score climbs to a plateau at 8–32 hours and then sags back. Cutting by
-                    crowd moves the whole line up or down by about five points and leaves the sag
-                    in place; cutting by kind splits it in two, with open-ended games sagging and
-                    chaptered ones not. Below you can pick the lines yourself: the two groups start
-                    selected, the sixteen tags behind them are one click away, and a line is drawn
-                    only where it has 25 games to stand on — so the ragged right edge is telling
-                    you something.
+                    Below you can pick the lines yourself: the two groups start selected, the
+                    sixteen tags behind them are one click away, and a line is drawn only where it
+                    has 25 games to stand on — so the ragged right edge is telling you something.
                 </p>
             </div>
 
@@ -137,6 +149,18 @@
                     Eight playtime bins; a line stops where its data stops.
                 </p>
             </div>
+
+            <p class="finding">
+                Across all games the score climbs from 76.9 under an hour to about 83.5 at
+                8–32 hours, then falls to 77.2 past 64. Split by tag, the lines barely
+                differ, so a tag is not a useful way to group this curve.
+            </p>
+            <p class="finding">
+                Split by crowd and the bands sit about 19 points apart and turn at different
+                times: 2k+ peaks at 4–8 hours, 500–2k at 8–16, and the three largest lose
+                7–8 points by the last bin. The two smallest bands wobble and stop early,
+                because their long bins hold too few games.
+            </p>
         </section>
 
         <!-- ================================================================
@@ -145,7 +169,7 @@
         <section id="act4" data-act="4">
             <div class="section-head">
                 <p class="act-label">Act 4 — Your turn</p>
-                <h2>Every kind of game, at every size of crowd</h2>
+                <h2>Look up a game like yours</h2>
                 <p class="question">
                     A toolbox, not a verdict: sixteen kinds down, six crowds across. Each cell
                     holds the middle 80% of that cell's scores — the thin line runs from the 10th
@@ -167,6 +191,32 @@
             </div>
 
             <p class="graphic-note readout" id="chart4-note"></p>
+
+            <p class="finding">
+                The same score can be ordinary or unusual. 88 is about the median visual
+                novel; among open world games it sits between the 75th and 90th percentile.
+                Find the cell that matches your kind and your audience, and read the score
+                against that.
+            </p>
+        </section>
+
+        <section id="conclusion">
+            <div class="section-head">
+                <p class="act-label">What it means</p>
+                <h2>A score is a picture of its crowd</h2>
+            </div>
+
+            <p class="finding">
+                Check the review count and the kind of game before trusting a score; if you
+                are making one, compare it with its own kind at its own audience size. Our
+                reading is that a Steam score says a lot about the people who rated it.
+            </p>
+            <p class="finding">
+                The limits are in the data: one row per game, one lifetime number from 2019,
+                playtime estimated by SteamSpy rather than measured, and a sample that is
+                20.7% of the catalogue and skews toward games SteamSpy could track. These
+                are associations, not effects.
+            </p>
         </section>
 
     </main>

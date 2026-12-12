@@ -126,6 +126,25 @@ p {
     margin-bottom: 14px;
 }
 
+/* The finding under each chart is the article text, not an instruction: it
+   carries the numbers the chart shows and the sentence the act is making. */
+.finding {
+    max-width: 64ch;
+    margin: 18px 0 0;
+    font-size: 1.02rem;
+    line-height: 1.66;
+    color: #2b2b2b;
+}
+
+.finding + .finding {
+    margin-top: 12px;
+}
+
+.finding strong {
+    color: var(--ink);
+    font-weight: 620;
+}
+
 section {
     padding: 6vh 0;
 }

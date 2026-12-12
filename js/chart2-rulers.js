@@ -52,8 +52,9 @@ const TICKS_ADJ = [-20, -10, 0, 10];
 const SIDE_X = M.left + PLOT_W + 30;     // 726
 const COL_GAMES = SIDE_X + 96;           // 808
 const COL_CROWD = W - M.right;           // 1064
-const CARD_Y = 10;
-const CARD_H = 118;
+const CARD_X = SIDE_X - 20;   // the card leans left: three lines of report text need the room
+const CARD_Y = 0;
+const CARD_H = 134;
 
 const fmt = d3.format(',');
 const num = d3.format('.1f');
@@ -88,22 +89,41 @@ const keyRow = gHeader.append('g').attr('class', 'key').attr('transform', 'trans
 const sentence = gHeader.append('text')
     .attr('x', 0).attr('y', 92)
     .attr('font-size', 11).attr('fill', MUTED);
+// How the numbers are built, in the report's own words. It used to live inside
+// the hover card; up here it can be read once, before the comparing starts.
+const sentence2 = gHeader.append('text')
+    .attr('class', 'note')
+    .attr('x', 0).attr('y', 112)
+    .attr('font-size', 10).attr('fill', '#6a6a6a');
 
 // The detail card sits on the right of the image, where the reader's eye already
 // is after the numbers column, and never moves -- nothing jumps under the
 // pointer while it travels down the rows.
 const card = gHeader.append('g').attr('class', 'card');
 card.append('rect')
-    .attr('x', SIDE_X).attr('y', CARD_Y)
-    .attr('width', COL_CROWD - SIDE_X).attr('height', CARD_H)
-    .attr('rx', 6)
-    .attr('fill', '#fbfbfb').attr('stroke', '#ececec');
+    .attr('x', CARD_X).attr('y', CARD_Y)
+    .attr('width', COL_CROWD - CARD_X).attr('height', CARD_H)
+    .attr('rx', 4)
+    .attr('fill', '#fdf4f2');                       // same 5% accent tint as .readout
+card.append('rect')
+    .attr('x', CARD_X).attr('y', CARD_Y + 3)
+    .attr('width', 3).attr('height', CARD_H - 6)
+    .attr('rx', 1.5)
+    .attr('fill', ACCENT);
+const CARD_LABEL_W = 82;
 const cardName = card.append('text')
-    .attr('x', SIDE_X + 14).attr('y', CARD_Y + 24)
+    .attr('x', CARD_X + 16).attr('y', CARD_Y + 22)
     .attr('font-size', 13).attr('font-weight', 600).attr('fill', INK);
-const cardLines = [0, 1, 2, 3].map(i => card.append('text')
-    .attr('x', SIDE_X + 14).attr('y', CARD_Y + 48 + i * 19)
-    .attr('font-size', 10).attr('fill', MUTED));
+// Labelled rows: the label names the statistic, the value carries the number,
+// and the last two rows say what the extremes actually look like.
+const cardRows = d3.range(5).map(i => ({
+    label: card.append('text')
+        .attr('x', CARD_X + 16).attr('y', CARD_Y + 44 + i * 17)
+        .attr('font-size', 10).attr('fill', '#6a6a6a'),
+    value: card.append('text')
+        .attr('x', CARD_X + 16 + CARD_LABEL_W).attr('y', CARD_Y + 44 + i * 17)
+        .attr('font-size', 11).attr('fill', INK),
+}));
 
 let rows = [];
 let view = { mode: 'adjusted', band: 'All', hovered: null, selected: null };
@@ -124,6 +144,12 @@ const yOf = i => (i + 0.5) * rowH();
 function cellOf(row) {
     const c = row.by_band[view.band];
     return c && c.raw ? (isAdj() ? c.adj : c.raw) : null;
+}
+
+/** How many games of this kind sit in the crowd currently being read. */
+function countOf(row) {
+    const c = row.by_band[view.band];
+    return c && c.n != null ? c.n : row.games;
 }
 
 function referenceOf() {
@@ -170,6 +196,11 @@ function draw(animate) {
         .data(rows, d => d.tag)
         .join(enter => {
             const g = enter.append('g').attr('class', 'row');
+            g.append('rect').attr('class', 'band')
+                .attr('x', -M.left + 6).attr('y', -rowH() / 2)
+                .attr('width', COL_CROWD + M.left - 12).attr('height', rowH())
+                .attr('fill', BLUE).attr('fill-opacity', 0.055)
+                .attr('opacity', 0);
             g.append('line').attr('class', 'whisker');
             g.append('rect').attr('class', 'iqr');
             g.append('line').attr('class', 'lead');
@@ -245,33 +276,95 @@ function paint() {
         g.select('.label')
             .attr('font-weight', d.tag === active ? 600 : 400)
             .attr('fill', d.tag === active ? INK : '#3b3b3b');
+        // One band from the label to the numbers, so the row reads as a line
+        // even when the pointer is on the far side of the chart.
+        g.select('rect.band').attr('opacity', d.tag === active ? 1 : 0);
     });
+
+    gSide.selectAll('text.row-games')
+        .attr('fill', d => (d.tag === active ? INK : MUTED))
+        .attr('font-weight', d => (d.tag === active ? 600 : 400));
+    gSide.selectAll('text.row-crowd')
+        .attr('font-weight', d => (d.tag === active ? 600 : 400));
+
     drawCard(active || rows[0].tag);
 }
 
 function drawCard(tag) {
     const row = rows.find(r => r.tag === tag) || rows[0];
+    const cell = row.by_band[view.band];
     const c = cellOf(row);
     cardName.text(row.tag);
-    cardLines[0].text(`${fmt(row.games)} games · typical crowd `
-        + `${fmt(row.median_reviews)} reviews`);
 
+    const out = [];
     if (!c) {
-        cardLines[1].text(`only ${row.by_band[view.band].n} games in this band`);
-        cardLines[2].text('too few to draw a distribution');
-        cardLines[3].text('');
-        return;
-    }
-    if (isAdj()) {
-        cardLines[1].text(`median ${signed(c.p50)} points against its own crowd`);
-        cardLines[2].text(`middle half ${signed(c.p25)} to ${signed(c.p75)}`);
+        out.push(['', 'Too few games here to draw a distribution']);
+    } else if (isAdj()) {
+        out.push(['Median', `${signed(c.p50)} points against its own crowd`]);
+        out.push(['Middle half', `${signed(c.p25)} to ${signed(c.p75)}`]);
     } else {
-        cardLines[1].text(`median ${num(c.p50)} · middle half ${num(c.p25)}–${num(c.p75)}`);
-        cardLines[2].text(`10th–90th ${num(c.p10)}–${num(c.p90)}`);
+        out.push(['Median', num(c.p50)]);
+        out.push(['Middle half', `${num(c.p25)}–${num(c.p75)}`]);
+        out.push(['10th–90th', `${num(c.p10)}–${num(c.p90)}`]);
     }
-    cardLines[3].text((row.examples || [])
-        .map(e => `${clip(e.name, 21)} ${num(e.rating)} (${fmt(e.reviews)})`)
-        .join('  ·  '));
+    const ex = ((cell && cell.examples) || []).filter(Boolean);
+    if (c && ex.length >= 2) {
+        const lo = ex[0];
+        const hi = ex[ex.length - 1];
+        out.push(['Lowest game',
+            `${clip(lo.name, 18)} · ${num(lo.rating)} · ${fmt(lo.reviews)} reviews`]);
+        out.push(['Highest game',
+            `${clip(hi.name, 18)} · ${num(hi.rating)} · ${fmt(hi.reviews)} reviews`]);
+    }
+    cardRows.forEach((r, i) => {
+        const item = out[i];
+        const labelled = Boolean(item && item[0]);
+        r.label.text(labelled ? `${item[0]}:` : '');
+        r.value
+            .attr('x', CARD_X + 16 + (labelled ? CARD_LABEL_W : 0))
+            .text(item ? item[1] : '');
+    });
+
+    // The explanation lives above the chart now, not inside the card.
+    if (!c) {
+        fillNote('Cells with fewer than 15 games are left empty.');
+    } else if (isAdj()) {
+        fillNote("Each row shows how far the tag's median sits from games with a "
+            + 'similar number of reviews. We subtract the band median from each '
+            + "game's score, then take the median for each tag.");
+    } else {
+        fillNote('Each cell shows the 10th to 90th percentile, the middle half '
+            + 'and the median score.');
+    }
+}
+
+/** Re-wrap the explanation that runs under the chart's one-line summary. */
+function fillNote(text) {
+    const width = CARD_X - 44;   // stop before the card, not at the plot width
+    const lines = [];
+    let cur = '';
+    const node = sentence2.node();
+    const measure = t => (typeof node.getComputedTextLength === 'function'
+        ? node.getComputedTextLength()
+        : t.length * 5.15);                 // fallback for engines without layout
+    for (const w of text.split(/\s+/)) {
+        const test = cur ? `${cur} ${w}` : w;
+        sentence2.text(test);
+        if (measure(test) > width && cur) {
+            lines.push(cur);
+            cur = w;
+        } else {
+            cur = test;
+        }
+    }
+    if (cur) lines.push(cur);
+    sentence2.text('');
+    lines.slice(0, 2).forEach((line, i) => {
+        sentence2.append('tspan')
+            .attr('x', 0)
+            .attr('dy', i === 0 ? 0 : 12.5)
+            .text(line);
+    });
 }
 
 function clip(s, n) {
@@ -289,7 +382,7 @@ function drawRef() {
         .attr('stroke', MUTED).attr('stroke-width', 1).attr('stroke-dasharray', '4 4');
     gRef.append('text')
         .attr('x', xs(at) + 5).attr('y', -5)
-        .attr('font-size', 9.5).attr('fill', MUTED)
+        .attr('font-size', 9).attr('fill', MUTED)
         .text(isAdj() || view.band !== 'All'
             ? (isAdj() ? '0 = the median game in this crowd' : `${num(at)} = the median game in this crowd`)
             : `${num(at)} = the median game`);
@@ -357,12 +450,13 @@ function drawKey() {
 
 function drawSideHeaders() {
     gSide.append('text')
+        .attr('class', 'row-games-head')
         .attr('x', COL_GAMES).attr('y', -12)
-        .attr('text-anchor', 'end').attr('font-size', 9.5).attr('fill', MUTED)
+        .attr('text-anchor', 'end').attr('font-size', 9).attr('fill', MUTED)
         .text('games');
     gSide.append('text')
         .attr('x', COL_CROWD).attr('y', -12)
-        .attr('text-anchor', 'end').attr('font-size', 9.5).attr('fill', MUTED)
+        .attr('text-anchor', 'end').attr('font-size', 9).attr('fill', MUTED)
         .text('typical crowd (median reviews)');
 }
 
@@ -378,7 +472,11 @@ function drawSide() {
         .attr('x', COL_GAMES).attr('text-anchor', 'end')
         .attr('font-size', 10).attr('fill', MUTED)
         .attr('y', (d, i) => yOf(i) + 3.5)
-        .text(d => fmt(d.games));
+        .text(d => fmt(countOf(d)));
+
+    // The count column is about the crowd being read, so say which one.
+    gSide.select('text.row-games-head')
+        .text(view.band === 'All' ? 'games' : `games at ${view.band}`);
 
     gSide.selectAll('text.row-crowd')
         .data(rows, d => d.tag)

@@ -172,12 +172,15 @@ function draw() {
     .attr('height', r => Math.sqrt(r.n / nMax) * N_H)
     .attr('fill', '#dcdcdc');
 
+  // Every bar carries its count. A bar whose height can only be read by
+  // hovering is not a scale, it is a decoration.
   gStrips.selectAll('text.n')
-    .data([{ ...d.all[d.all.length - 1], i: d.all.length - 1 }])
+    .data(d.all)
     .join('text')
     .attr('class', 'n')
-    .attr('x', r => x(r.i) + 22).attr('y', N_Y + N_H - 1)
-    .attr('font-size', 9).attr('fill', MUTED)
+    .attr('x', (r, i) => x(i)).attr('text-anchor', 'middle')
+    .attr('y', r => N_Y + N_H - Math.sqrt(r.n / nMax) * N_H - 5)
+    .attr('font-size', 8.5).attr('fill', MUTED)
     .text(r => fmt(r.n));
 
   gStrips.selectAll('text.rowlab')
@@ -370,7 +373,7 @@ function build() {
 
   x = d3.scalePoint().domain(d3.range(d.bins.length)).range([0, PW]).padding(0.45);
   y = d3.scaleLinear().domain([55, 95]).range([PH, 0]);
-  N_Y = PH + 32; N_H = 22; MIX_Y = PH + 66; MIX_H = 12;
+  N_Y = PH + 40; N_H = 20; MIX_Y = PH + 70; MIX_H = 12;
 
   const yt = [60, 70, 80, 90];
   gGrid.selectAll('line')
@@ -392,7 +395,7 @@ function build() {
     .attr('text-anchor', 'middle').attr('font-size', 10.5).attr('fill', MUTED)
     .text(v => v);
   gAxis.append('text')
-    .attr('x', PW).attr('y', PH + 92)
+    .attr('x', PW).attr('y', PH + 100)
     .attr('text-anchor', 'end').attr('font-size', 11.5).attr('fill', INK)
     .text('median playtime of owners');
 
